@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Sky | Gourmet Dining & Booking</title>
+    <style>
+        
+        :root {
+            --primary-blue: #add8e6;
+            --dark-blue: #2c3e50;
+            --accent: #e67e22;
+            --bg-light: #f4f7f6;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bg-light); 
+            color: #333; 
+            line-height: 1.6; 
+            scroll-behavior: smooth;
+        }
+
+        
+        nav { 
+            background: #fff; 
+            padding: 15px 0; 
+            text-align: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+
+        nav a { 
+            color: var(--dark-blue); 
+            text-decoration: none; 
+            margin: 0 20px; 
+            font-weight: 600; 
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        nav a:hover { color: var(--primary-blue); }
+
+        header { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/scope.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white; 
+            padding: 100px 20px; 
+            text-align: center; 
+        }
+
+        section { padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
+        h2 { text-align: center; border-bottom: 2px solid var(--primary-blue); padding-bottom: 10px; margin-bottom: 40px; }
+
+        /* Таблица Промо (Критерий b) */
+        .promo-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: white; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .promo-table th, .promo-table td { padding: 15px; border: 1px solid #eee; text-align: left; }
+        .promo-table th { background: var(--primary-blue); color: white; }
+        .old-price { text-decoration: line-through; color: #999; margin-right: 10px; }
+        .new-price { color: #e74c3c; font-weight: bold; }
+
+        /* Форма заказа (Критерий c) */
+        .order-container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: span 2; }
+        
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select, textarea { 
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;
+        }
+        .error-msg { color: #e74c3c; font-size: 0.8em; display: none; margin-top: 5px; }
+
+        .btn { 
+            padding: 12px 25px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; 
+        }
+        .btn-submit { background: var(--dark-blue); color: white; }
+        .btn-reset { background: #eee; color: #333; }
+
+        /* Контактная страница */
+        #contact { background: #fff; text-align: center; }
+
+        /* Чек (Критерий d) */
+        #receipt-page { 
+            display: none; margin-top: 30px; padding: 20px; border: 2px dashed #333; background: #fffde7; 
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#promo">Promotions</a>
+        <a href="#booking">Order Now</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <header id="home">
+        <h1>Blue Sky Restaurant</h1>
+        <p>Premium Dining Experience</p>
+    </header>
+
+    <section id="about">
+        <h2>Vision & Mission</h2>
+        <div style="display: flex; gap: 20px; text-align: center;">
+            <div><img src="images/objectives.jpg" width="100%"><h3>Purpose</h3><p>Providing high-quality gourmet food.</p></div>
+            <div><img src="images/significance.jpg" width="100%"><h3>Importance</h3><p>Supporting local organic farmers.</p></div>
+            <div><img src="images/scope.jpg" width="100%"><h3>Scope</h3><p>Serving urban areas with luxury taste.</p></div>
+        </div>
+    </section>
+
+    <section id="promo">
+        <h2>Special Promotions</h2>
+        <table class="promo-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Description</th>
+                    <th>Normal Price</th>
+                    <th>Promo Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="images/grilledribeye.jpg" width="50"> Junior Ribeye</td>
+                    <td>Tender grilled steak with herbs</td>
+                    <td><span class="old-price">RM 150</span></td>
+                    <td><span class="new-price">RM 135</span></td>
+                </tr>
+                <tr>
+                    <td><img src="images/pasta.jpg" width="50"> Magic Pasta</td>
+                    <td>Handmade pasta with truffle oil</td>
+                    <td><span class="old-price">RM 110</span></td>
+                    <td><span class="new-price">RM 95</span></td>
+                </tr>
+                <tr>
+                    <td><img src="images/salmon.jpg" width="50"> Super Salmon</td>
+                    <td>Fresh Atlantic salmon</td>
+                    <td><span class="old-price">RM 130</span></td>
+                    <td><span class="new-price">RM 110</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="booking">
+        <h2>Online Ordering</h2>
+        <div class="order-container">
+            <form id="orderForm">
+                <div class="form-grid">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" id="custName">
+                        <small class="error-msg" id="nameErr">Required: Only letters allowed.</small>
+                    </div>
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="text" id="custPhone">
+                        <small class="error-msg" id="phoneErr">Required: Numbers only (max 15).</small>
+                    </div>
+                    <div class="full-width">
+                        <label>Email Address</label>
+                        <input type="email" id="custEmail">
+                        <small class="error-msg" id="emailErr">Enter a valid email address.</small>
+                    </div>
+                    <div class="full-width">
+                        <label>Address</label>
+                        <textarea id="custAddress" rows="2"></textarea>
+                    </div>
+                    <div class="full-width">
+                        <label>Membership Status</label>
+                        <input type="radio" name="member" value="Member" style="width: auto;"> Member
+                        <input type="radio" name="member" value="Non-Member" style="width: auto;"> Non-Member
+                        <small class="error-msg" id="memberErr">Please select status.</small>
+                    </div>
+
+                    <div class="full-width">
+                        <label>Select Menu Items (Max 3)</label>
+                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <select id="p1"><option value="">-- Product 1 --</option><option value="135">Ribeye (RM 135)</option><option value="95">Pasta (RM 95)</option></select>
+                            <input type="number" id="q1" value="1" min="1" style="width: 80px;">
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <select id="p2"><option value="">-- Product 2 --</option><option value="135">Ribeye (RM 135)</option><option value="95">Pasta (RM 95)</option></select>
+                            <input type="number" id="q2" value="1" min="1" style="width: 80px;">
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="p3"><option value="">-- Product 3 --</option><option value="135">Ribeye (RM 135)</option><option value="95">Pasta (RM 95)</option></select>
+                            <input type="number" id="q3" value="1" min="1" style="width: 80px;">
+                        </div>
+                        <small class="error-msg" id="productErr">Please select at least Product 1.</small>
+                    </div>
+
+                    <div>
+                        <label>Date Booking</label>
+                        <input type="date" id="bookDate">
+                    </div>
+                    <div style="padding-top: 30px;">
+                        <input type="checkbox" id="clarify" style="width: auto;"> I clarify details are correct
+                        <small class="error-msg" id="clarifyErr">Must be checked.</small>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-submit" onclick="validateAndSubmit()">Submit Order</button>
+                    <button type="reset" class="btn btn-reset">Clear Form</button>
+                </div>
+            </form>
+
+            <div id="receipt-page">
+                <h3>Order Receipt</h3>
+                <div id="resOutput"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>📍 123 Sky Rooftop, Kuala Lumpur, Malaysia</p>
+        <p>📞 +60 123-456-789</p>
+        <p>📧 contact@bluesky.com</p>
+    </section>
+
+    <script>
+        function validateAndSubmit() {
+            let valid = true;
+            document.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none');
+
+            // Валидация
+            const name = document.getElementById('custName').value;
+            if(!name || /\d/.test(name)) { document.getElementById('nameErr').style.display = 'block'; valid = false; }
+
+            const phone = document.getElementById('custPhone').value;
+            if(!phone || !/^\d+$/.test(phone) || phone.length > 15) { document.getElementById('phoneErr').style.display = 'block'; valid = false; }
+
+            const email = document.getElementById('custEmail').value;
+            if(!email.includes('@')) { document.getElementById('emailErr').style.display = 'block'; valid = false; }
+
+            const member = document.querySelector('input[name="member"]:checked');
+            if(!member) { document.getElementById('memberErr').style.display = 'block'; valid = false; }
+
+            if(!document.getElementById('p1').value) { document.getElementById('productErr').style.display = 'block'; valid = false; }
+
+            if(!document.getElementById('clarify').checked) { document.getElementById('clarifyErr').style.display = 'block'; valid = false; }
+
+            if(valid) {
+                alert("Submission Accepted!");
+                showReceipt();
+            }
+        }
+
+        function showReceipt() {
+            const name = document.getElementById('custName').value;
+            const date = document.getElementById('bookDate').value;
+            let total = 0;
+            let items = "";
+
+            for(let i=1; i<=3; i++) {
+                let p = document.getElementById('p'+i);
+                let q = document.getElementById('q'+i).value;
+                if(p.value) {
+                    total += p.value * q;
+                    items += `<li>${p.options[p.selectedIndex].text} x ${q}</li>`;
+                }
+            }
+
+            document.getElementById('resOutput').innerHTML = `
+                <p><strong>Customer:</strong> ${name}</p>
+                <p><strong>Date:</strong> ${date}</p>
+                <ul>${items}</ul>
+                <hr>
+                <p><strong>Total: RM ${total.toFixed(2)}</strong></p>
+            `;
+            document.getElementById('receipt-page').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
